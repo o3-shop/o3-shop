@@ -21,7 +21,18 @@
   ],
   "minimum-stability": "RC",
   "require": {
-    "o3-shop/shop-metapackage-ce": "v1.7.3"
+    "o3-shop/gdpr-optin-module": "v2.3.5",
+    "o3-shop/o3-theme": "^v1.3.0",
+    "o3-shop/paypal-checkout": "v1.7.0",
+    "o3-shop/shop-ce": "v1.7.3",
+    "o3-shop/shop-demodata-ce": "^v1.4.0",
+    "o3-shop/shop-facts": "v1.0.6",
+    "o3-shop/tinymce-editor": "v1.0.3",
+    "o3-shop/usercentrics": "v1.2.2",
+    "o3-shop/wave-theme": "^v1.2.0"
+  },
+  "replace": {
+    "oxid-esales/oxideshop-metapackage-ce": "6.4.3"
   },
   "require-dev": {
     "o3-shop/testing-library": "^1.2.0",

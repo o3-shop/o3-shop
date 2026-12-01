@@ -35,7 +35,7 @@
     "oxid-esales/oxideshop-metapackage-ce": "6.4.3"
   },
   "require-dev": {
-    "o3-shop/testing-library": "^1.2.0",
+    "o3-shop/testing-library": "^v2.0.1",
     "incenteev/composer-parameter-handler": "^v2.0.0",
     "o3-shop/shop-ide-helper": "^1.0.0"
   },
@@ -89,8 +89,7 @@
           "PKSA-t4kv-1sv2-1mzx": "smarty CVE-2021-26120: Smarty 2.6 has no {function} tag. Not applicable.",
           "PKSA-wc9h-gs49-76tm": "smarty CVE-2021-26119: Smarty 2.6 has no $smarty.template_object. Not applicable.",
           "PKSA-thph-wfk6-pp4j": "smarty CVE-2018-16831: the Smarty 3 _realpath() path traversal does not exist in 2.6. Not applicable.",
-          "PKSA-hgp5-21g7-7phg": "smarty CVE-2018-13982: the Smarty 3 _realpath() path traversal does not exist in 2.6. Not applicable.",
-          "PKSA-5r1g-c7b7-y1zg": "symfony/dom-crawler CVE-2026-45071: dev only (o3-shop/testing-library via mink-selenium-driver), never parses untrusted XML in a shop."
+          "PKSA-hgp5-21g7-7phg": "smarty CVE-2018-13982: the Smarty 3 _realpath() path traversal does not exist in 2.6. Not applicable."
         }
       }
     }

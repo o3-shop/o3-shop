@@ -71,6 +71,28 @@
       "o3-shop/shop-composer-plugin": true,
       "o3-shop/shop-unified-namespace-generator": true,
       "composer/package-versions-deprecated": true
+    },
+    "policy": {
+      "advisories": {
+        "ignore-id": {
+          "PKSA-2q9d-8kh9-49wx": "smarty CVE-2023-28447 (escape:javascript): fixed in o3-shop/smarty v2.6.37, o3-shop/smarty#2.",
+          "PKSA-pght-23ww-rrdy": "smarty CVE-2018-25047 ({mailto}): fixed in o3-shop/smarty v2.6.37 and shop-ce oxmailto, o3-shop/o3-shop#289.",
+          "PKSA-98zc-53yc-qt81": "smarty CVE-2021-29454 ({math}): fixed in o3-shop/smarty v2.6.37, o3-shop/smarty#2.",
+          "PKSA-54c6-f9b9-7wg4": "smarty CVE-2009-5054 (umask): fixed in o3-shop/smarty v2.6.37, o3-shop/smarty#2.",
+          "PKSA-wy1k-8qg5-z8xd": "smarty CVE-2011-1028: fixed in the o3-shop/smarty fork since v2.6.33 (41296657).",
+          "PKSA-mz8k-7h5s-m8kh": "smarty CVE-2026-62993: Smarty 2.6 has no trusted_uri and {fetch} follows no redirects. Not applicable.",
+          "PKSA-zw1q-6h4d-mf1m": "smarty CVE-2026-62992: Smarty 2.6 checks trusted dirs with realpath(), which resolves symlinks. Not applicable.",
+          "PKSA-6y8p-nrf4-ysf5": "smarty CVE-2022-29221: Smarty 2.6 has no {block} inheritance tag. Not applicable.",
+          "PKSA-yr6f-z9sx-cps3": "smarty CVE-2012-4437: Smarty 2.6 has no SmartyException. Not applicable.",
+          "PKSA-28zg-9h7g-fhvp": "smarty CVE-2014-8350: <script language=php> was removed in PHP 7. Not applicable.",
+          "PKSA-31hv-m6rg-8ryk": "smarty CVE-2021-21408: Smarty 2.6 has no :: static class access. Not applicable.",
+          "PKSA-t4kv-1sv2-1mzx": "smarty CVE-2021-26120: Smarty 2.6 has no {function} tag. Not applicable.",
+          "PKSA-wc9h-gs49-76tm": "smarty CVE-2021-26119: Smarty 2.6 has no $smarty.template_object. Not applicable.",
+          "PKSA-thph-wfk6-pp4j": "smarty CVE-2018-16831: the Smarty 3 _realpath() path traversal does not exist in 2.6. Not applicable.",
+          "PKSA-hgp5-21g7-7phg": "smarty CVE-2018-13982: the Smarty 3 _realpath() path traversal does not exist in 2.6. Not applicable.",
+          "PKSA-5r1g-c7b7-y1zg": "symfony/dom-crawler CVE-2026-45071: dev only (o3-shop/testing-library via mink-selenium-driver), never parses untrusted XML in a shop."
+        }
+      }
     }
   },
   "extra": {

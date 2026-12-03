@@ -24,7 +24,7 @@
     "o3-shop/shop-metapackage-ce": "v1.7.3"
   },
   "require-dev": {
-    "o3-shop/testing-library": "^1.2.0",
+    "o3-shop/testing-library": "^v2.0.1",
     "incenteev/composer-parameter-handler": "^v2.0.0",
     "o3-shop/shop-ide-helper": "^1.0.0"
   },

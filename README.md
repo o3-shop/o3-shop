@@ -20,9 +20,8 @@ project lives outside:
 | `public/` | Web server document root: entry points, `.htaccess`, `out/` (pictures, media, theme assets) |
 | `config/` | Optional `bootstrap.custom.php` (all settings live in `.env`) |
 | `.env` | Database, URLs and paths (written by the setup wizard) |
-| `modules/` | Links to the Composer modules in `vendor/`, plus your own modules |
-| `themes/` | Links to the Composer themes in `vendor/`, plus your own child themes |
-| `var/` | Logs (`var/log`), compiled templates (`var/tmp`), module configuration |
+| `packages/` | Your own modules, themes and libraries (Composer path packages) |
+| `var/` | Logs (`var/log`), compiled templates (`var/tmp`), module configuration, the module and theme links (`var/modules`, `var/themes`) |
 
 Point the web server's document root at `public/` (symlinks must be followed). On a fresh install,
 open `/Setup` in the browser.
@@ -45,13 +44,13 @@ Composer package; `composer.json` already has the path repository `packages/*/*`
 composer require acme/hello:@dev
 ```
 
-Composer links it into `vendor/` and `modules/acme/hello`; changes in `packages/` take effect immediately.
+Composer links it into `vendor/` and `var/modules/acme/hello`; changes in `packages/` take effect immediately.
 A child theme works the same way with `"type": "oxideshop-theme"` (assets in its `out/`).
 
 ### What goes into git
 
 Only `composer.json`, `composer.lock`, `packages/` and `config/`. The `.gitignore` keeps out everything
-Composer or the shop generates (`vendor/`, `var/`, `public/`, `modules/`, `themes/`) and `.env`.
+Composer or the shop generates (`vendor/`, `var/`, `public/`) and `.env`.
 If you change a file in `public/` (e.g. `.htaccess`), un-ignore it: `!/public/.htaccess`.
 
 ## Demo Docker image

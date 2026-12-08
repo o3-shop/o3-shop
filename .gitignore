@@ -11,7 +11,4 @@
 /vendor/
 /var/
 /public/*
-/modules/
-/themes/
 /.env
-/.env.dist

@@ -19,7 +19,8 @@
       "role": "Developer"
     }
   ],
-  "minimum-stability": "RC",
+  "minimum-stability": "beta",
+  "prefer-stable": true,
   "require": {
     "o3-shop/gdpr-optin-module": "v2.3.5",
     "o3-shop/o3-theme": "^v2.0.0-beta1",

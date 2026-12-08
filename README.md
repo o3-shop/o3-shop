@@ -18,7 +18,7 @@ project lives outside:
 | Path | Content |
 |---|---|
 | `public/` | Web server document root: entry points, `.htaccess`, `out/` (pictures, media, theme assets) |
-| `config/` | `config.inc.php`, optional `bootstrap.custom.php` and `cust_config.inc.php` |
+| `config/` | Optional `bootstrap.custom.php` (all settings live in `.env`) |
 | `.env` | Database, URLs and paths (written by the setup wizard) |
 | `modules/` | Links to the Composer modules in `vendor/`, plus your own modules |
 | `themes/` | Links to the Composer themes in `vendor/`, plus your own child themes |

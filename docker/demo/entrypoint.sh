@@ -151,9 +151,9 @@ stop_mariadb() {
     log "MariaDB stopped cleanly."
 }
 
-# config/config.inc.php reads its settings from the project root .env (Dotenv).
+# The shop reads its settings from the project root .env (Core/config.inc.php in vendor/).
 # Public layout: public/ is the shop dir, var/tmp the compile dir; logs always go
-# to var/log (O3SHOP_CONF_LOG_DIR is unused there, but config.inc.php reads it).
+# to var/log (O3SHOP_CONF_LOG_DIR is unused there, but the core config reads it).
 write_env() {
     local shop_url="${1%/}/" ssl_shop_url=""
     # https only: the shop builds every link with https.

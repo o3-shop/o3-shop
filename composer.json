@@ -22,14 +22,14 @@
   "minimum-stability": "RC",
   "require": {
     "o3-shop/gdpr-optin-module": "v2.3.5",
-    "o3-shop/o3-theme": "^v1.3.0",
-    "o3-shop/paypal-checkout": "v1.7.0",
-    "o3-shop/shop-ce": "v1.7.3",
-    "o3-shop/shop-demodata-ce": "^v1.4.0",
-    "o3-shop/shop-facts": "v1.0.6",
-    "o3-shop/tinymce-editor": "v1.0.3",
+    "o3-shop/o3-theme": "^v2.0.0-beta1",
+    "o3-shop/paypal-checkout": "v2.0.0-beta1",
+    "o3-shop/shop-ce": "v2.0.0-beta1",
+    "o3-shop/shop-demodata-ce": "^v2.0.0-beta1",
+    "o3-shop/shop-facts": "v2.0.0-beta1",
+    "o3-shop/tinymce-editor": "v2.0.0-beta1",
     "o3-shop/usercentrics": "v1.2.2",
-    "o3-shop/wave-theme": "^v1.2.0"
+    "o3-shop/wave-theme": "^v2.0.0-beta1"
   },
   "replace": {
     "oxid-esales/oxideshop-metapackage-ce": "6.4.3"
@@ -37,7 +37,7 @@
   "require-dev": {
     "o3-shop/testing-library": "^v2.0.1",
     "incenteev/composer-parameter-handler": "^v2.0.0",
-    "o3-shop/shop-ide-helper": "^1.0.0"
+    "o3-shop/shop-ide-helper": "^v2.0.0-beta1"
   },
   "archive": {
     "exclude": [".next-bump"]

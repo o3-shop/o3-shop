@@ -115,15 +115,15 @@ echo "Admin login OK."
 
 # Runs PHP code inside the shop (as the web user), with the shop bootstrapped.
 shop_php() {
-    docker exec -u www-data -w /var/www/html "$NAME" php -r "require 'source/bootstrap.php'; $1"
+    docker exec -u www-data -w /var/www/html "$NAME" php -r "require 'vendor/o3-shop/shop-ce/source/bootstrap.php'; $1"
 }
 
 # O3SHOP_CONF_LOG_DIR must resolve below the shop dir; a wrong path makes every
 # log write throw, and the visitor gets the maintenance page (o3-shop#257).
 shop_php '\OxidEsales\Eshop\Core\Registry::getLogger()->error("Smoke test - Checking that the shop log is writable.");' \
     || fail "the shop's logger failed"
-docker exec "$NAME" grep -qF "Checking that the shop log is writable." /var/www/html/source/log/oxideshop.log \
-    || fail "the shop's logger did not write source/log/oxideshop.log"
+docker exec "$NAME" grep -qF "Checking that the shop log is writable." /var/www/html/var/log/oxideshop.log \
+    || fail "the shop's logger did not write var/log/oxideshop.log"
 echo "Shop log OK."
 
 # The demo sends no e-mail: mail() "succeeds" into mail-sink.sh, which only

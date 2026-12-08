@@ -9,6 +9,24 @@ This package ist part of the O3-Shop. For more informations, consult the [docume
 - License: GNU General Public License 3 [https://www.gnu.org/licenses/gpl-3.0.de.html](https://www.gnu.org/licenses/gpl-3.0.de.html)
 - Website: [https://www.O3-Shop.com](https://www.O3-Shop.com)
 
+## Project layout
+
+The shop, its themes and its modules stay in `vendor/`, installed and updated by Composer
+(`"extra": {"oxideshop": {"layout": "public"}}` in `composer.json`). Only what belongs to your
+project lives outside:
+
+| Path | Content |
+|---|---|
+| `public/` | Web server document root: entry points, `.htaccess`, `out/` (pictures, media, theme assets) |
+| `config/` | `config.inc.php`, optional `bootstrap.custom.php` and `cust_config.inc.php` |
+| `.env` | Database, URLs and paths (written by the setup wizard) |
+| `modules/` | Links to the Composer modules in `vendor/`, plus your own modules |
+| `themes/` | Links to the Composer themes in `vendor/`, plus your own child themes |
+| `var/` | Logs (`var/log`), compiled templates (`var/tmp`), module configuration |
+
+Point the web server's document root at `public/` (symlinks must be followed). On a fresh install,
+open `/Setup` in the browser.
+
 ## Demo Docker image
 
 Every published release (release candidates included) gets a ready-to-run demo image: the shop, installed with demo data, plus its database in one container. Images exist from the first release that contains `docker/demo/`.
@@ -69,7 +87,7 @@ With `--rm`, as in these examples, Docker removes the container when it stops, a
 ```bash
 docker run --rm -p 8080:80 \
   -v o3-demo-db:/var/lib/mysql \
-  -v o3-demo-pictures:/var/www/html/source/out/pictures \
+  -v o3-demo-pictures:/var/www/html/public/out/pictures \
   ghcr.io/o3-shop/o3-shop-demo:<release-tag>
 ```
 

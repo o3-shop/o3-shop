@@ -8,7 +8,7 @@ set -euo pipefail
 # shellcheck source=entrypoint.sh
 source /usr/local/bin/entrypoint.sh
 
-SQL_DIR="$SHOP_ROOT/source/Setup/Sql"
+SQL_DIR="$SHOP_ROOT/vendor/o3-shop/shop-ce/source/Setup/Sql"
 cd "$SHOP_ROOT"
 
 log "Starting MariaDB for the install."
@@ -56,20 +56,17 @@ php vendor/bin/oe-eshop-db_views_generate
 
 # The web setup wizard is not needed (and must not be reachable) once the
 # shop is installed.
-rm -rf "$SHOP_ROOT/source/Setup"
+rm -rf "$SHOP_ROOT/public/Setup"
 
 # Only what the shop writes to (see Core/SystemRequirements.php, plus the
-# compile dir). A recursive chown of all of source/ would store the
-# composer-created files a second time in this layer.
+# compile dir and logs in var/). A recursive chown of all of public/ would store
+# the composer-created files a second time in this layer.
 writable=(
     "$SHOP_ROOT/var"
-    "$SHOP_ROOT/source/tmp"
-    "$SHOP_ROOT/source/log"
-    "$SHOP_ROOT/source/export"
-    "$SHOP_ROOT/source/cache"
-    "$SHOP_ROOT/source/out/pictures"
-    "$SHOP_ROOT/source/out/media"
-    "$SHOP_ROOT/source/out/downloads"
+    "$SHOP_ROOT/public/export"
+    "$SHOP_ROOT/public/out/pictures"
+    "$SHOP_ROOT/public/out/media"
+    "$SHOP_ROOT/public/out/downloads"
 )
 mkdir -p "${writable[@]}"
 chown -R www-data:www-data "${writable[@]}"

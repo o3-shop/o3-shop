@@ -55,9 +55,10 @@ COPY --from=composer /usr/bin/composer /usr/local/bin/composer
 RUN cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
     && printf 'memory_limit = 256M\nexpose_php = Off\nsendmail_path = /usr/local/bin/mail-sink.sh\n' > "$PHP_INI_DIR/conf.d/o3-shop.ini"
 
-# Serve the shop's source/ directory, with .htaccess (SEO URLs) enabled.
-RUN sed -i 's|DocumentRoot /var/www/html|DocumentRoot /var/www/html/source|' /etc/apache2/sites-available/000-default.conf \
-    && printf '<Directory /var/www/html/source>\n    AllowOverride All\n    Require all granted\n</Directory>\n' \
+# Serve the shop's public/ directory (public layout: the shop itself stays in
+# vendor/), with .htaccess (SEO URLs) enabled. Themes and modules are symlinked.
+RUN sed -i 's|DocumentRoot /var/www/html|DocumentRoot /var/www/html/public|' /etc/apache2/sites-available/000-default.conf \
+    && printf '<Directory /var/www/html/public>\n    Options +FollowSymLinks\n    AllowOverride All\n    Require all granted\n</Directory>\n' \
         > /etc/apache2/conf-available/o3-shop.conf \
     && a2enconf o3-shop
 

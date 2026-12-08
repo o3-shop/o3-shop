@@ -27,6 +27,33 @@ project lives outside:
 Point the web server's document root at `public/` (symlinks must be followed). On a fresh install,
 open `/Setup` in the browser.
 
+### Your own modules and themes
+
+Your own code lives in `packages/<vendor>/<name>/`, inside this repository. Each package is a normal
+Composer package; `composer.json` already has the path repository `packages/*/*`:
+
+```json
+{
+  "name": "acme/hello",
+  "type": "oxideshop-module",
+  "autoload": { "psr-4": { "Acme\\Hello\\": "src/" } },
+  "extra": { "oxideshop": { "target-directory": "acme/hello" } }
+}
+```
+
+```bash
+composer require acme/hello:@dev
+```
+
+Composer links it into `vendor/` and `modules/acme/hello`; changes in `packages/` take effect immediately.
+A child theme works the same way with `"type": "oxideshop-theme"` (assets in its `out/`).
+
+### What goes into git
+
+Only `composer.json`, `composer.lock`, `packages/` and `config/`. The `.gitignore` keeps out everything
+Composer or the shop generates (`vendor/`, `var/`, `public/`, `modules/`, `themes/`) and `.env`.
+If you change a file in `public/` (e.g. `.htaccess`), un-ignore it: `!/public/.htaccess`.
+
 ## Demo Docker image
 
 Every published release (release candidates included) gets a ready-to-run demo image: the shop, installed with demo data, plus its database in one container. Images exist from the first release that contains `docker/demo/`.

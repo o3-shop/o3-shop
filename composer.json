@@ -19,6 +19,12 @@
       "role": "Developer"
     }
   ],
+  "repositories": [
+    {
+      "type": "path",
+      "url": "packages/*/*"
+    }
+  ],
   "minimum-stability": "beta",
   "prefer-stable": true,
   "require": {

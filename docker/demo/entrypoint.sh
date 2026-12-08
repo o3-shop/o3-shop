@@ -153,7 +153,7 @@ stop_mariadb() {
 
 # config/config.inc.php reads its settings from the project root .env (Dotenv).
 # Public layout: public/ is the shop dir, var/tmp the compile dir; logs always go
-# to var/log (O3SHOP_CONF_LOG_DIR is not used in this layout).
+# to var/log (O3SHOP_CONF_LOG_DIR is unused there, but config.inc.php reads it).
 write_env() {
     local shop_url="${1%/}/" ssl_shop_url=""
     # https only: the shop builds every link with https.
@@ -169,6 +169,7 @@ O3SHOP_CONF_SSLSHOPURL=$ssl_shop_url
 O3SHOP_CONF_ADMINSSLURL=
 O3SHOP_CONF_SHOPDIR=$SHOP_ROOT/public/
 O3SHOP_CONF_COMPILEDIR=$SHOP_ROOT/var/tmp/
+O3SHOP_CONF_LOG_DIR=log/
 O3SHOP_CONF_LOG_LEVEL=error
 O3SHOP_CONF_DEBUG=0
 O3SHOP_CONF_SKIPVIEWUSAGE=0

@@ -19,6 +19,12 @@
       "role": "Developer"
     }
   ],
+  "repositories": [
+    {
+      "type": "path",
+      "url": "packages/*/*"
+    }
+  ],
   "minimum-stability": "beta",
   "prefer-stable": true,
   "require": {
@@ -96,6 +102,9 @@
     }
   },
   "extra": {
+    "oxideshop": {
+      "layout": "public"
+    },
     "incenteev-parameters": {
       "file": "test_config.yml",
       "dist-file": "vendor/o3-shop/testing-library/test_config.yml.dist",

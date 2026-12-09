@@ -151,9 +151,9 @@ stop_mariadb() {
     log "MariaDB stopped cleanly."
 }
 
-# config.inc.php reads its settings from the project root .env (Dotenv).
-# O3SHOP_CONF_LOG_DIR is relative to O3SHOP_CONF_SHOPDIR (Config::getLogsDir()
-# prepends the shop dir); an absolute path makes every log write fail.
+# The shop reads its settings from the project root .env (Core/config.inc.php in vendor/).
+# Public layout: public/ is the shop dir, var/tmp the compile dir; logs always go
+# to var/log (O3SHOP_CONF_LOG_DIR is unused there, but the core config reads it).
 write_env() {
     local shop_url="${1%/}/" ssl_shop_url=""
     # https only: the shop builds every link with https.
@@ -167,8 +167,8 @@ O3SHOP_CONF_DBPWD=$DB_PWD
 O3SHOP_CONF_SHOPURL=$shop_url
 O3SHOP_CONF_SSLSHOPURL=$ssl_shop_url
 O3SHOP_CONF_ADMINSSLURL=
-O3SHOP_CONF_SHOPDIR=$SHOP_ROOT/source/
-O3SHOP_CONF_COMPILEDIR=$SHOP_ROOT/source/tmp/
+O3SHOP_CONF_SHOPDIR=$SHOP_ROOT/public/
+O3SHOP_CONF_COMPILEDIR=$SHOP_ROOT/var/tmp/
 O3SHOP_CONF_LOG_DIR=log/
 O3SHOP_CONF_LOG_LEVEL=error
 O3SHOP_CONF_DEBUG=0
@@ -230,11 +230,11 @@ configure_https() {
         echo "</VirtualHost>"
         echo "<VirtualHost *:80>"
         echo "    ServerName $domain"
-        echo "    DocumentRoot $SHOP_ROOT/source"
+        echo "    DocumentRoot $SHOP_ROOT/public"
         echo "</VirtualHost>"
         echo "<VirtualHost *:443>"
         echo "    ServerName $domain"
-        echo "    DocumentRoot $SHOP_ROOT/source"
+        echo "    DocumentRoot $SHOP_ROOT/public"
         echo "    SSLEngine on"
         echo "    # Other host names (IP address, aliases) go to the shop URL."
         echo "    RewriteEngine on"
@@ -333,7 +333,7 @@ main() {
     lock_smtp
     apply_admin
     # Smarty caches compiled templates with absolute URLs; start clean.
-    find "$SHOP_ROOT/source/tmp" -mindepth 1 -maxdepth 1 ! -name '.htaccess' -exec rm -rf {} +
+    find "$SHOP_ROOT/var/tmp" -mindepth 1 -maxdepth 1 ! -name '.htaccess' -exec rm -rf {} +
 
     local status=0
     if [ "$stop_requested" -eq 0 ]; then

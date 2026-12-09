@@ -9,6 +9,50 @@ This package ist part of the O3-Shop. For more informations, consult the [docume
 - License: GNU General Public License 3 [https://www.gnu.org/licenses/gpl-3.0.de.html](https://www.gnu.org/licenses/gpl-3.0.de.html)
 - Website: [https://www.O3-Shop.com](https://www.O3-Shop.com)
 
+## Project layout
+
+The shop, its themes and its modules stay in `vendor/`, installed and updated by Composer
+(`"extra": {"oxideshop": {"layout": "public"}}` in `composer.json`). Only what belongs to your
+project lives outside:
+
+| Path | Content |
+|---|---|
+| `public/` | Web server document root: entry points, `.htaccess`, `out/` (pictures, media, theme assets) |
+| `config/` | Optional `bootstrap.custom.php` (all settings live in `.env`) |
+| `.env` | Database, URLs and paths (written by the setup wizard) |
+| `packages/` | Your own modules, themes and libraries (Composer path packages) |
+| `var/` | Logs (`var/log`), compiled templates (`var/tmp`), module configuration, the module and theme links (`var/modules`, `var/themes`) |
+
+Point the web server's document root at `public/` (symlinks must be followed). On a fresh install,
+open `/Setup` in the browser.
+
+### Your own modules and themes
+
+Your own code lives in `packages/<vendor>/<name>/`, inside this repository. Each package is a normal
+Composer package; `composer.json` already has the path repository `packages/*/*`:
+
+```json
+{
+  "name": "acme/hello",
+  "type": "oxideshop-module",
+  "autoload": { "psr-4": { "Acme\\Hello\\": "src/" } },
+  "extra": { "oxideshop": { "target-directory": "acme/hello" } }
+}
+```
+
+```bash
+composer require acme/hello:@dev
+```
+
+Composer links it into `vendor/` and `var/modules/acme/hello`; changes in `packages/` take effect immediately.
+A child theme works the same way with `"type": "oxideshop-theme"` (assets in its `out/`).
+
+### What goes into git
+
+Only `composer.json`, `composer.lock`, `packages/` and `config/`. The `.gitignore` keeps out everything
+Composer or the shop generates (`vendor/`, `var/`, `public/`) and `.env`.
+If you change a file in `public/` (e.g. `.htaccess`), un-ignore it: `!/public/.htaccess`.
+
 ## Demo Docker image
 
 Every published release (release candidates included) gets a ready-to-run demo image: the shop, installed with demo data, plus its database in one container. Images exist from the first release that contains `docker/demo/`.
@@ -69,7 +113,7 @@ With `--rm`, as in these examples, Docker removes the container when it stops, a
 ```bash
 docker run --rm -p 8080:80 \
   -v o3-demo-db:/var/lib/mysql \
-  -v o3-demo-pictures:/var/www/html/source/out/pictures \
+  -v o3-demo-pictures:/var/www/html/public/out/pictures \
   ghcr.io/o3-shop/o3-shop-demo:<release-tag>
 ```
 

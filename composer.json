@@ -96,7 +96,12 @@
           "PKSA-t4kv-1sv2-1mzx": "smarty CVE-2021-26120: Smarty 2.6 has no {function} tag. Not applicable.",
           "PKSA-wc9h-gs49-76tm": "smarty CVE-2021-26119: Smarty 2.6 has no $smarty.template_object. Not applicable.",
           "PKSA-thph-wfk6-pp4j": "smarty CVE-2018-16831: the Smarty 3 _realpath() path traversal does not exist in 2.6. Not applicable.",
-          "PKSA-hgp5-21g7-7phg": "smarty CVE-2018-13982: the Smarty 3 _realpath() path traversal does not exist in 2.6. Not applicable."
+          "PKSA-hgp5-21g7-7phg": "smarty CVE-2018-13982: the Smarty 3 _realpath() path traversal does not exist in 2.6. Not applicable.",
+          "PKSA-fpq7-m8rz-jbq2": "smarty GHSA-966m-5mq6-5q48 ({html_options}/{html_select_*} attributes): fixed in o3-shop/smarty v2.6.38, o3-shop/smarty#3.",
+          "PKSA-dhyh-qfj3-s19n": "smarty GHSA-x8f6-7h7x-vqq8 ({html_image} SSRF): 2.6 has no trusted_uri; its secure-dir check now runs before any read, o3-shop/smarty v2.6.38, o3-shop/smarty#3.",
+          "PKSA-5rsx-p2fk-h2gr": "smarty CVE-2024-35226: Smarty 2.6 has no {extends} tag. Not applicable.",
+          "PKSA-vscm-b4n2-1k5f": "smarty CVE-2026-82531: Smarty 2.6 has no extends: inheritance and no Compiled::nocache_hash. Not applicable.",
+          "PKSA-n1gf-cjbc-9vs3": "smarty GHSA-p927-2m49-9p39: Smarty 2.6 reads cache files as data and never includes them. Not applicable."
         }
       }
     }

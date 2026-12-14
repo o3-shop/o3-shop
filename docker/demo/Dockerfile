@@ -65,6 +65,8 @@ RUN sed -i 's|DocumentRoot /var/www/html|DocumentRoot /var/www/html/public|' /et
 WORKDIR /var/www/html
 
 COPY composer.json ./
+# composer.json declares the path repository packages/*/*; composer refuses it while the directory is missing.
+COPY packages/ ./packages/
 RUN COMPOSER_ALLOW_SUPERUSER=1 composer install \
         --no-dev --no-interaction --no-progress --optimize-autoloader \
     && rm -rf /root/.composer/cache

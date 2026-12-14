@@ -67,7 +67,7 @@
       "OxidEsales\\EshopCommunity\\Core\\MigrationsRunner::run"
     ],
     "oe:ide-helper:generate": [
-      "if [ -f ./vendor/bin/oe-eshop-ide_helper ]; then oe-eshop-ide_helper; fi"
+      "@php vendor/bin/o3 ide-helper"
     ]
   },
   "config": {

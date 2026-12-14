@@ -101,7 +101,7 @@
           "PKSA-dhyh-qfj3-s19n": "smarty GHSA-x8f6-7h7x-vqq8 ({html_image} SSRF): 2.6 has no trusted_uri; its secure-dir check now runs before any read, o3-shop/smarty v2.6.38, o3-shop/smarty#3.",
           "PKSA-5rsx-p2fk-h2gr": "smarty CVE-2024-35226: Smarty 2.6 has no {extends} tag. Not applicable.",
           "PKSA-vscm-b4n2-1k5f": "smarty CVE-2026-82531: Smarty 2.6 has no extends: inheritance and no Compiled::nocache_hash. Not applicable.",
-          "PKSA-n1gf-cjbc-9vs3": "smarty GHSA-p927-2m49-9p39: Smarty 2.6 reads cache files as data and never includes them. Not applicable."
+          "PKSA-n1gf-cjbc-9vs3": "smarty GHSA-p927-2m49-9p39: Smarty 2.6 has no PHP-tag wrapper and does not run cache files with include; O3-Shop also runs Smarty with caching off."
         }
       }
     }
